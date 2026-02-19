@@ -1,0 +1,76 @@
+{
+  "tfidf": {
+    "word_vectorizer": {
+      "sublinear_tf": true,
+      "strip_accents": "unicode",
+      "analyzer": "word",
+      "token_pattern": "\\w{1,}",
+      "stop_words": "english",
+      "ngram_range": [ 1, 4 ],
+      "norm": "l2",
+      "min_df": 0.01,
+      "smooth_idf": false,
+      "max_features": 20000
+    },
+    "char_vectorizer": {
+      "sublinear_tf": true,
+      "strip_accents": "unicode",
+      "analyzer": "char",
+      "ngram_range": [ 2, 10 ],
+      "norm": "l2",
+      "min_df": 0.01,
+      "smooth_idf": false,
+      "max_features": 20000
+    },
+    "char_wb_vectorizer": {
+      "analyzer": "char_wb",
+      "max_df": 0.9,
+      "min_df": 0.01,
+      "ngram_range": [ 4, 8 ],
+      "max_features": 20000
+    }
+  },
+  "classifier": {
+    "SGDClassifier": {
+      "loss": "log_loss",
+
+      "max_iter": 1600,
+      "n_jobs": -1,
+      "class_weight": "balanced"
+    },
+    "XGBoost": {
+      "objective": "binary:logistic",
+      "eval_metric": "logloss",
+      "max_depth": [3, 5, 6],
+      "eta": [ 0.01, 0.05, 0.2 ],
+      "subsample": [ 0.5, 0.8 ],
+      "colsample_bytree": [ 0.5, 0.8 ],
+      "n_estimators":  [200, 400, 800]
+
+    },
+    "RandomForestClassifier": {
+      "n_estimators": 100,
+      "criterion": "gini",
+      "max_depth": null,
+      "min_samples_split": [ 2, 3 ],
+      "min_samples_leaf": 1,
+      "min_weight_fraction_leaf": 0.0,
+      "max_features": "sqrt",
+      "max_leaf_nodes": null,
+      "min_impurity_decrease": 0.0,
+      "bootstrap": true,
+      "oob_score": false,
+      "n_jobs": -1,
+      "random_state": 42,
+      "verbose": 0,
+      "warm_start": false,
+      "ccp_alpha": 0.0,
+      "max_samples": null
+    }
+  },
+  "feature_selection": {
+    "truncated_svd": {
+      "random_state": 32
+    }
+  }
+}
